@@ -13,12 +13,12 @@ import {
 } from "lucide-react"
 import { lazy, useEffect } from "react"
 import { $router } from "@/components/router.tsx"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card.tsx"
+import { PageHeader } from "@/components/layout/page-header.tsx"
+import { Card } from "@/components/ui/card.tsx"
 import { toast } from "@/components/ui/use-toast.ts"
 import { saveUserSettings } from "@/lib/api"
 import { $userSettings } from "@/lib/stores.ts"
 import type { UserSettings } from "@/types"
-import { Separator } from "../../ui/separator"
 import { SidebarNav } from "./sidebar-nav.tsx"
 
 const generalSettingsImport = () => import("./general.tsx")
@@ -108,7 +108,7 @@ export default function SettingsLayout() {
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: no dependencies
 	useEffect(() => {
-		document.title = `${t`Settings`} / Beszel`
+		document.title = `${t`Settings`} / Pico Cloud`
 		// @ts-expect-error redirect to account page if no page is specified
 		if (!page?.params?.name) {
 			redirectPage($router, "settings", { name: "general" })
@@ -116,28 +116,21 @@ export default function SettingsLayout() {
 	}, [])
 
 	return (
-		<Card className="pt-5 px-4 pb-8 min-h-96 mb-14 sm:pt-6 sm:px-7">
-			<CardHeader className="p-0">
-				<CardTitle className="mb-1">
-					<Trans>Settings</Trans>
-				</CardTitle>
-				<CardDescription>
-					<Trans>Manage display and notification preferences.</Trans>
-				</CardDescription>
-			</CardHeader>
-			<CardContent className="p-0">
-				<Separator className="hidden md:block my-5" />
-				<div className="flex flex-col gap-3.5 md:flex-row md:gap-5 lg:gap-12">
-					<aside className="md:max-w-52 min-w-40">
-						<SidebarNav items={sidebarNavItems} />
-					</aside>
-					<div className="flex-1 min-w-0">
-						{/* @ts-ignore */}
-						<SettingsContent name={page?.params?.name ?? "general"} />
-					</div>
-				</div>
-			</CardContent>
-		</Card>
+		<div className="grid gap-5 mb-14">
+			<PageHeader
+				title={<Trans>Settings</Trans>}
+				description={<Trans>Manage display and notification preferences.</Trans>}
+			/>
+			<div className="grid gap-4 md:grid-cols-[12.5rem_minmax(0,1fr)] md:gap-6 lg:gap-8">
+				<aside className="min-w-0">
+					<SidebarNav items={sidebarNavItems} />
+				</aside>
+				<Card className="min-w-0 min-h-96 px-4 pt-5 pb-8 sm:px-7 sm:pt-6 animate-enter">
+					{/* @ts-ignore */}
+					<SettingsContent name={page?.params?.name ?? "general"} />
+				</Card>
+			</div>
+		</div>
 	)
 }
 

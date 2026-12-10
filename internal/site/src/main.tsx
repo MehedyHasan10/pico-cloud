@@ -1,12 +1,16 @@
 import "./index.css"
 import { i18n } from "@lingui/core"
 import { I18nProvider } from "@lingui/react"
+import { Trans } from "@lingui/react/macro"
 import { useStore } from "@nanostores/react"
 import { DirectionProvider } from "@radix-ui/react-direction"
 // import { Suspense, lazy, useEffect, StrictMode } from "react"
 import { lazy, memo, Suspense, useEffect } from "react"
 import ReactDOM from "react-dom/client"
-import Navbar from "@/components/navbar.tsx"
+// utils subscribes to $userSettings when it loads, and stores -> api -> utils import each other,
+// so utils must be evaluated before stores. Load it first rather than relying on import chains.
+import "@/lib/utils"
+import { AppShell } from "@/components/layout/app-shell.tsx"
 import { $router } from "@/components/router.tsx"
 import Settings from "@/components/routes/settings/layout.tsx"
 import { ThemeProvider } from "@/components/theme-provider.tsx"
@@ -20,8 +24,6 @@ import {
 	$direction,
 	$newVersion,
 	$publicKey,
-	$userSettings,
-	defaultLayoutWidth,
 } from "@/lib/stores.ts"
 import * as systemsManager from "@/lib/systemsManager.ts"
 import type { BeszelInfo, UpdateInfo } from "./types"
@@ -73,7 +75,14 @@ const App = memo(() => {
 	}, [])
 
 	if (!page) {
-		return <h1 className="text-3xl text-center my-14">404</h1>
+		return (
+			<div className="grid place-items-center gap-2 py-24 text-center">
+				<p className="text-6xl font-semibold tracking-tight text-muted-foreground/40 tabular-nums">404</p>
+				<p className="text-muted-foreground">
+					<Trans>Page not found</Trans>
+				</p>
+			</div>
+		)
 	} else if (page.route === "home") {
 		return <Home />
 	} else if (page.route === "system") {
@@ -95,7 +104,6 @@ const Layout = () => {
 	const authenticated = useStore($authenticated)
 	const copyContent = useStore($copyContent)
 	const direction = useStore($direction)
-	const { layoutWidth } = useStore($userSettings, { keys: ["layoutWidth"] })
 
 	useEffect(() => {
 		document.documentElement.dir = direction
@@ -108,13 +116,10 @@ const Layout = () => {
 					<LoginPage />
 				</Suspense>
 			) : (
-				<div style={{ "--container": `${layoutWidth ?? defaultLayoutWidth}px` } as React.CSSProperties}>
-					<div className="container">
-						<Navbar />
-					</div>
-					<div className="container relative">
+				<AppShell>
+					<div className="relative">
 						<Suspense>
-							<ActiveAlerts className="mb-4" />
+							<ActiveAlerts className="mb-5" />
 						</Suspense>
 						<App />
 						{copyContent && (
@@ -123,7 +128,7 @@ const Layout = () => {
 							</Suspense>
 						)}
 					</div>
-				</div>
+				</AppShell>
 			)}
 		</DirectionProvider>
 	)

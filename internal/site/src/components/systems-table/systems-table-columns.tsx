@@ -6,7 +6,9 @@ import { getPagePath } from "@nanostores/router"
 import type { CellContext, ColumnDef, HeaderContext } from "@tanstack/react-table"
 import type { ClassValue } from "clsx"
 import {
+	ArrowDownIcon,
 	ArrowUpDownIcon,
+	ArrowUpIcon,
 	ChevronRightSquareIcon,
 	ClockArrowUp,
 	CpuIcon,
@@ -541,15 +543,22 @@ function sortableHeader(context: HeaderContext<SystemRecord, unknown>) {
 	// @ts-expect-error
 	const { Icon, hideSort, name }: { Icon: React.ElementType; name: () => string; hideSort: boolean } = column.columnDef
 	const isSorted = column.getIsSorted()
+	// same arrow convention as the "Sort By" menu
+	const SortIcon = !isSorted ? ArrowUpDownIcon : isSorted === "desc" ? ArrowUpIcon : ArrowDownIcon
 	return (
 		<Button
 			variant="ghost"
-			className={cn("h-9 px-3 flex duration-50", isSorted && "bg-accent/70 light:bg-accent text-accent-foreground/90")}
+			size="sm"
+			aria-sort={isSorted ? (isSorted === "asc" ? "ascending" : "descending") : undefined}
+			className={cn(
+				"h-8 px-2.5 flex text-muted-foreground hover:text-foreground duration-50",
+				isSorted && "bg-accent text-foreground"
+			)}
 			onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
 		>
-			{Icon && <Icon className="me-2 size-4" />}
+			{Icon && <Icon className="me-1.5 size-3.5" />}
 			{name()}
-			{hideSort || <ArrowUpDownIcon className="ms-2 size-4" />}
+			{hideSort || <SortIcon className={cn("ms-1.5 size-3.5", !isSorted && "opacity-40")} />}
 		</Button>
 	)
 }
@@ -568,7 +577,7 @@ function TableCellWithMeter(info: CellContext<SystemRecord, unknown>) {
 	return (
 		<div className="flex gap-2 items-center tabular-nums tracking-tight w-full min-w-0">
 			<span className="min-w-8 shrink-0">{decimalString(val, val >= 10 ? 1 : 2)}%</span>
-			<span className="flex-1 min-w-8 grid bg-muted h-[1em] rounded-sm overflow-hidden">
+			<span className="flex-1 min-w-8 grid bg-muted h-1.5 rounded-full overflow-hidden">
 				<span className={meterClass} style={{ width: `${val}%` }}></span>
 			</span>
 		</div>
@@ -617,7 +626,7 @@ function DiskCellWithMultiple(info: CellContext<SystemRecord, unknown>) {
 				>
 					<div className="flex gap-2 items-center tabular-nums tracking-tight">
 						<span className="min-w-8 shrink-0">{decimalString(rootDiskPct, rootDiskPct >= 10 ? 1 : 2)}%</span>
-						<span className="flex-1 min-w-8 flex items-center gap-0.5 px-1 justify-end bg-muted h-[1em] rounded-sm overflow-hidden relative">
+						<span className="flex-1 min-w-8 flex items-center gap-0.5 px-0.5 justify-end bg-muted h-2 rounded-full overflow-hidden relative">
 							{/* Root disk */}
 							<span
 								className={cn("absolute inset-0", getMeterClass(rootDiskPct))}
@@ -642,7 +651,7 @@ function DiskCellWithMultiple(info: CellContext<SystemRecord, unknown>) {
 						</div>
 						<div className="flex gap-2 items-center tabular-nums text-xs">
 							<span className="min-w-7">{decimalString(rootDiskPct, rootDiskPct >= 10 ? 1 : 2)}%</span>
-							<span className="flex-1 min-w-12 grid bg-muted h-2.5 rounded-sm overflow-hidden">
+							<span className="flex-1 min-w-12 grid bg-muted h-1.5 rounded-full overflow-hidden">
 								<span className={getMeterClass(rootDiskPct)} style={{ width: `${rootDiskPct}%` }}></span>
 							</span>
 						</div>
@@ -655,7 +664,7 @@ function DiskCellWithMultiple(info: CellContext<SystemRecord, unknown>) {
 								</div>
 								<div className="flex gap-2 items-center tabular-nums text-xs">
 									<span className="min-w-7">{decimalString(pct, pct >= 10 ? 1 : 2)}%</span>
-									<span className="flex-1 min-w-12 grid bg-muted h-2.5 rounded-sm overflow-hidden">
+									<span className="flex-1 min-w-12 grid bg-muted h-1.5 rounded-full overflow-hidden">
 										<span className={getMeterClass(pct)} style={{ width: `${pct}%` }}></span>
 									</span>
 								</div>

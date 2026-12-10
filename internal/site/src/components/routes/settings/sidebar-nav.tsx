@@ -1,7 +1,6 @@
 import { useStore } from "@nanostores/react"
 import type React from "react"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Separator } from "@/components/ui/separator"
 import { isAdmin, isReadOnlyUser } from "@/lib/api"
 import { cn } from "@/lib/utils"
 import { $router, Link, navigate } from "../../router"
@@ -26,7 +25,7 @@ export function SidebarNav({ className, items, ...props }: SidebarNavProps) {
 			{/* Mobile View */}
 			<div className="md:hidden">
 				<Select onValueChange={navigate} value={page?.path}>
-					<SelectTrigger className="w-full my-3.5">
+					<SelectTrigger className="w-full">
 						<SelectValue placeholder="Select page" />
 					</SelectTrigger>
 					<SelectContent>
@@ -43,11 +42,10 @@ export function SidebarNav({ className, items, ...props }: SidebarNavProps) {
 						})}
 					</SelectContent>
 				</Select>
-				<Separator />
 			</div>
 
 			{/* Desktop View */}
-			<nav className={cn("hidden md:grid gap-1 sticky top-6", className)} {...props}>
+			<nav className={cn("hidden md:grid gap-0.5 sticky top-20", className)} {...props}>
 				{items.map((item) => {
 					if ((item.admin && !isAdmin()) || (item.noReadOnly && isReadOnlyUser())) {
 						return null
@@ -59,8 +57,10 @@ export function SidebarNav({ className, items, ...props }: SidebarNavProps) {
 							href={item.href}
 							className={cn(
 								buttonVariants({ variant: "ghost" }),
-								"flex items-center gap-3 justify-start truncate duration-50",
-								page?.path === item.href ? "bg-muted hover:bg-accent/70" : "hover:bg-accent/50"
+								"flex items-center gap-3 justify-start truncate px-3 duration-50 text-muted-foreground hover:text-foreground",
+								page?.path === item.href
+									? "bg-card text-foreground shadow-xs ring-1 ring-border hover:bg-card dark:bg-accent dark:ring-0"
+									: "hover:bg-accent/70"
 							)}
 						>
 							{item.icon && <item.icon className="size-4 shrink-0" />}

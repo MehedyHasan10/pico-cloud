@@ -22,10 +22,10 @@ import {
 	ArrowUpDownIcon,
 	ArrowUpIcon,
 	EyeIcon,
-	FilterIcon,
 	LayoutGridIcon,
 	LayoutListIcon,
 	LoaderCircleIcon,
+	SearchIcon,
 	Settings2Icon,
 	XIcon,
 } from "lucide-react"
@@ -37,8 +37,6 @@ import {
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuLabel,
-	DropdownMenuRadioGroup,
-	DropdownMenuRadioItem,
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
@@ -47,14 +45,24 @@ import { Input } from "@/components/ui/input"
 import { TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { SystemStatus } from "@/lib/enums"
 import { queueUserSettings } from "@/lib/api"
-import { $downSystems, $pausedSystems, $systems, $systemsLoaded, $upSystems, $userSettings } from "@/lib/stores"
-import { cn, runOnce } from "@/lib/utils"
+import {
+	$downSystems,
+	$pausedSystems,
+	$statusFilterRequest,
+	$systems,
+	$systemsLoaded,
+	$upSystems,
+	$userSettings,
+} from "@/lib/stores"
+import { cn, getHostDisplayValue, runOnce } from "@/lib/utils"
 import type { SystemRecord } from "@/types"
 import AlertButton from "../alerts/alert-button"
 import { $router, Link } from "../router"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card"
+import { Card, CardDescription, CardHeader, CardTitle } from "../ui/card"
+import { StatusDot } from "../ui/status"
+import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip"
 import { ActionsButton } from "../system-actions-button"
-import { SystemsTableColumns, IndicatorDot } from "./systems-table-columns"
+import { SystemsTableColumns } from "./systems-table-columns"
 
 type ViewMode = "table" | "grid"
 type StatusFilter = "all" | SystemRecord["status"]
@@ -157,6 +165,18 @@ export default function SystemsTable() {
 	)
 
 	const locale = i18n.locale
+	const cardRef = useRef<HTMLDivElement>(null)
+
+	// stat cards on the dashboard can ask the list to show a given status
+	useEffect(
+		() =>
+			$statusFilterRequest.listen((request) => {
+				if (!request) return
+				handleStatusFilterChange(request.status)
+				cardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+			}),
+		[handleStatusFilterChange]
+	)
 
 	// Filter data based on status filter
 	const filteredData = useMemo(() => {
@@ -225,39 +245,102 @@ export default function SystemsTable() {
 	}, [upSystems, downSystems, pausedSystems])
 
 	const CardHead = useMemo(() => {
+		const statusOptions = [
+			{ value: "all", label: <Trans>All</Trans>, count: data.length, dot: undefined },
+			{ value: SystemStatus.Up, label: <Trans>Up</Trans>, count: upSystemsLength, dot: SystemStatus.Up },
+			{ value: SystemStatus.Down, label: <Trans>Down</Trans>, count: downSystemsLength, dot: SystemStatus.Down },
+			{ value: SystemStatus.Paused, label: <Trans>Paused</Trans>, count: pausedSystemsLength, dot: SystemStatus.Paused },
+		] as const
+		const viewModes = [
+			{ mode: "table", Icon: LayoutListIcon, label: t`Table` },
+			{ mode: "grid", Icon: LayoutGridIcon, label: t`Grid` },
+		] as const
 		return (
-			<CardHeader className="p-0 mb-3 sm:mb-4">
-				<div className="grid md:flex gap-x-5 gap-y-3 w-full items-end">
-					<div className="px-2 sm:px-1">
-						<CardTitle className="mb-2">
-							<Trans>All Systems</Trans>
-						</CardTitle>
-						<CardDescription className="flex">
-							<Trans>Click on a system to view more information.</Trans>
-						</CardDescription>
+			<CardHeader className="gap-4 p-0 mb-4">
+				<div className="px-1">
+					<CardTitle>
+						<Trans>All Systems</Trans>
+					</CardTitle>
+					<CardDescription className="mt-1 flex">
+						<Trans>Click on a system to view more information.</Trans>
+					</CardDescription>
+				</div>
+
+				<div className="flex flex-wrap items-center gap-2">
+					<div className="relative min-w-0 flex-1 basis-52 md:max-w-80">
+						<SearchIcon className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+						<Input
+							placeholder={t`Filter...`}
+							aria-label={t`Filter...`}
+							onChange={(e) => setFilter(e.target.value)}
+							value={filter}
+							className="ps-9 pe-9 w-full"
+						/>
+						{filter && (
+							<Button
+								type="button"
+								variant="ghost"
+								size="icon"
+								aria-label={t`Clear`}
+								className="absolute end-1 top-1/2 -translate-y-1/2 h-7 w-7 text-muted-foreground"
+								onClick={() => setFilter("")}
+							>
+								<XIcon className="h-4 w-4" />
+							</Button>
+						)}
 					</div>
 
-					<div className="flex gap-2 ms-auto w-full md:w-80">
-						<div className="relative flex-1">
-							<Input
-								placeholder={t`Filter...`}
-								onChange={(e) => setFilter(e.target.value)}
-								value={filter}
-								className="ps-4 pe-10 w-full"
-							/>
-							{filter && (
-								<Button
+					{/* status filter */}
+					<fieldset className="order-last flex h-9 w-full min-w-0 items-center gap-0.5 overflow-x-auto rounded-lg border bg-muted/60 p-0.5 scrollbar-hide sm:order-none sm:w-auto">
+						<legend className="sr-only">
+							<Trans>Status</Trans>
+						</legend>
+						{statusOptions.map((option) => {
+							const checked = statusFilter === option.value
+							return (
+								<button
+									key={option.value}
 									type="button"
-									variant="ghost"
-									size="icon"
-									aria-label={t`Clear`}
-									className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7 text-muted-foreground"
-									onClick={() => setFilter("")}
+									aria-pressed={checked}
+									onClick={() => handleStatusFilterChange(option.value)}
+									className={cn(
+										"flex h-full flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-2.5 text-[0.8125rem] font-medium text-muted-foreground transition-colors sm:flex-none",
+										"hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring",
+										checked && "bg-card text-foreground shadow-xs dark:bg-accent"
+									)}
 								>
-									<XIcon className="h-4 w-4" />
-								</Button>
-							)}
-						</div>
+									{option.dot && <StatusDot status={option.dot} />}
+									{option.label}
+									<span className="tabular-nums text-muted-foreground">{option.count}</span>
+								</button>
+							)
+						})}
+					</fieldset>
+
+					<div className="ms-auto flex items-center gap-2">
+						{/* view switcher */}
+						<fieldset className="flex h-9 items-center gap-0.5 rounded-lg border bg-muted/60 p-0.5">
+							<legend className="sr-only">
+								<Trans>Layout</Trans>
+							</legend>
+							{viewModes.map(({ mode, Icon, label }) => (
+								<button
+									key={mode}
+									type="button"
+									aria-pressed={viewMode === mode}
+									aria-label={label}
+									title={label}
+									onClick={() => handleViewModeChange(mode)}
+									className={cn(
+										"grid h-full w-8 place-items-center rounded-md text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring",
+										viewMode === mode && "bg-card text-foreground shadow-xs dark:bg-accent"
+									)}
+								>
+									<Icon className="size-4" />
+								</button>
+							))}
+						</fieldset>
+
 						<DropdownMenu>
 							<DropdownMenuTrigger asChild>
 								<Button aria-label={t`View`} variant="outline" size="icon">
@@ -265,52 +348,8 @@ export default function SystemsTable() {
 								</Button>
 							</DropdownMenuTrigger>
 							<DropdownMenuContent align="end" className="h-72 md:h-auto min-w-48 md:min-w-auto overflow-y-auto">
-								<div className="grid grid-cols-1 md:grid-cols-4 divide-y md:divide-s md:divide-y-0">
-									<div className="border-r">
-										<DropdownMenuLabel className="pt-2 px-3.5 flex items-center gap-2">
-											<LayoutGridIcon className="size-4" />
-											<Trans>Layout</Trans>
-										</DropdownMenuLabel>
-										<DropdownMenuSeparator />
-										<DropdownMenuRadioGroup className="px-1 pb-1" value={viewMode} onValueChange={handleViewModeChange}>
-											<DropdownMenuRadioItem value="table" onSelect={(e) => e.preventDefault()} className="gap-2">
-												<LayoutListIcon className="size-4" />
-												<Trans>Table</Trans>
-											</DropdownMenuRadioItem>
-											<DropdownMenuRadioItem value="grid" onSelect={(e) => e.preventDefault()} className="gap-2">
-												<LayoutGridIcon className="size-4" />
-												<Trans>Grid</Trans>
-											</DropdownMenuRadioItem>
-										</DropdownMenuRadioGroup>
-									</div>
-
-									<div className="border-r">
-										<DropdownMenuLabel className="pt-2 px-3.5 flex items-center gap-2">
-											<FilterIcon className="size-4" />
-											<Trans>Status</Trans>
-										</DropdownMenuLabel>
-										<DropdownMenuSeparator />
-										<DropdownMenuRadioGroup
-											className="px-1 pb-1"
-											value={statusFilter}
-											onValueChange={handleStatusFilterChange}
-										>
-											<DropdownMenuRadioItem value="all" onSelect={(e) => e.preventDefault()}>
-												<Trans>All Systems</Trans>
-											</DropdownMenuRadioItem>
-											<DropdownMenuRadioItem value="up" onSelect={(e) => e.preventDefault()}>
-												<Trans>Up ({upSystemsLength})</Trans>
-											</DropdownMenuRadioItem>
-											<DropdownMenuRadioItem value="down" onSelect={(e) => e.preventDefault()}>
-												<Trans>Down ({downSystemsLength})</Trans>
-											</DropdownMenuRadioItem>
-											<DropdownMenuRadioItem value="paused" onSelect={(e) => e.preventDefault()}>
-												<Trans>Paused ({pausedSystemsLength})</Trans>
-											</DropdownMenuRadioItem>
-										</DropdownMenuRadioGroup>
-									</div>
-
-									<div className="border-r">
+								<div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-s md:divide-y-0">
+									<div>
 										<DropdownMenuLabel className="pt-2 px-3.5 flex items-center gap-2">
 											<ArrowUpDownIcon className="size-4" />
 											<Trans>Sort By</Trans>
@@ -388,10 +427,11 @@ export default function SystemsTable() {
 		downSystemsLength,
 		pausedSystemsLength,
 		filter,
+		data.length,
 	])
 
 	return (
-		<Card className="w-full px-3 py-5 sm:py-6 sm:px-6">
+		<Card ref={cardRef} id="all-systems" className="w-full scroll-mt-20 px-3 py-4 sm:p-5">
 			{CardHead}
 			{viewMode === "table" ? (
 				// table layout
@@ -400,7 +440,7 @@ export default function SystemsTable() {
 				</div>
 			) : (
 				// grid layout
-				<div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+				<div className="grid gap-3 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
 					{rows?.length ? (
 						rows.map((row) => {
 							return <SystemCard key={row.original.id} row={row} table={table} colLength={visibleColumns.length} />
@@ -436,7 +476,7 @@ const AllSystemsTable = memo(
 		// based on all filtered rows rather than the current page, so every page uses the same height
 		const rowHeight = table.getPrePaginationRowModel().rows.length > 10 ? 56 : 60
 		return (
-			<div className="max-w-full relative overflow-auto border rounded-md">
+			<div className="max-w-full relative overflow-auto border rounded-lg">
 				<table className="text-sm w-full h-full">
 					<SystemsTableHead table={table} />
 					<TableBody onMouseEnter={preloadSystemDetail}>
@@ -463,12 +503,12 @@ const AllSystemsTable = memo(
 function SystemsTableHead({ table }: { table: TableType<SystemRecord> }) {
 	useLinguiContext()
 	return (
-		<TableHeader className="sticky top-0 z-50 w-full border-b-2">
+		<TableHeader className="sticky top-0 z-50 w-full border-b">
 			{table.getHeaderGroups().map((headerGroup) => (
 				<tr key={headerGroup.id}>
 					{headerGroup.headers.map((header) => {
 						return (
-							<TableHead className="px-1.5" key={header.id}>
+							<TableHead className="h-10 px-1.5" key={header.id}>
 								{flexRender(header.column.columnDef.header, header.getContext())}
 							</TableHead>
 						)
@@ -509,73 +549,107 @@ const SystemTableRow = memo(
 	}
 )
 
+/** columns shown as meters at the top of a grid card */
+const meterColumnIds = new Set(["cpu", "memory", "disk", "gpu"])
+
 const SystemCard = memo(
 	({ row, table, colLength }: { row: Row<SystemRecord>; table: TableType<SystemRecord>; colLength: number }) => {
 		const system = row.original
 		const { t } = useLingui()
 
 		return useMemo(() => {
+			const cells = row.getAllCells()
+			const visibleColumns = table
+				.getAllColumns()
+				.filter((column) => column.getIsVisible() && column.id !== "system" && column.id !== "actions")
+			const meterColumns = visibleColumns.filter((column) => meterColumnIds.has(column.id))
+			const detailColumns = visibleColumns.filter((column) => !meterColumnIds.has(column.id))
+
+			const renderCell = (columnId: string) => {
+				const cell = cells.find((c) => c.column.id === columnId)
+				return cell ? flexRender(cell.column.columnDef.cell, cell.getContext()) : null
+			}
+			const hasValue = (columnId: string) => {
+				const value = cells.find((c) => c.column.id === columnId)?.getValue()
+				// skip empty readings (e.g. no agent version yet, or a zero load sum / temperature)
+				if (value === undefined || value === null || value === "") return false
+				return !((columnId === "temp" || columnId === "loadAverage") && !value)
+			}
+
 			return (
 				<Card
 					onMouseEnter={preloadSystemDetail}
-					key={system.id}
 					className={cn(
-						"cursor-pointer hover:shadow-md transition-all bg-transparent w-full dark:border-border duration-200 relative",
+						"group relative flex flex-col overflow-hidden transition-[border-color,box-shadow] duration-150 hover:border-input hover:shadow-elevated",
 						{
-							"opacity-50": system.status === SystemStatus.Paused,
+							"opacity-60": system.status === SystemStatus.Paused,
 						}
 					)}
 				>
-					<CardHeader className="py-1 ps-4 pe-2 bg-muted/30 border-b border-border/60">
-						<div className="flex items-center gap-1 w-full overflow-hidden">
-							<h3 className="text-primary/90 min-w-0 flex-1 gap-2.5 font-semibold">
-								<div className="flex items-center gap-2.5 min-w-0 flex-1">
-									<IndicatorDot system={system} />
-									<span className="text-[.95em]/normal tracking-normal text-primary/90 truncate">{system.name}</span>
-								</div>
-							</h3>
-							{table.getColumn("actions")?.getIsVisible() && (
-								<div className="flex gap-1 shrink-0 relative z-10">
-									<AlertButton system={system} />
-									<ActionsButton system={system} />
-								</div>
-							)}
+					<div className="flex items-center gap-2.5 px-4 pt-3.5 pb-3">
+						<StatusDot status={system.status} pulse={system.status === SystemStatus.Up} />
+						<div className="min-w-0 flex-1">
+							<h3 className="truncate text-sm font-semibold leading-tight">{system.name}</h3>
+							<p className="mt-0.5 truncate text-xs text-muted-foreground">{getHostDisplayValue(system)}</p>
 						</div>
-					</CardHeader>
-					<CardContent className="text-sm px-5 pt-3.5 pb-4">
-						<div
-							className="grid gap-2.5"
-							style={{ gridTemplateColumns: "24px minmax(80px, max-content) minmax(0, 1fr)" }}
-						>
-							{table.getAllColumns().map((column) => {
-								if (!column.getIsVisible() || column.id === "system" || column.id === "actions") return null
-								const cell = row.getAllCells().find((cell) => cell.column.id === column.id)
-								if (!cell) return null
-								// @ts-expect-error
+						{table.getColumn("actions")?.getIsVisible() && (
+							<div className="relative z-10 -me-1.5 flex shrink-0 gap-0.5">
+								<AlertButton system={system} />
+								<ActionsButton system={system} />
+							</div>
+						)}
+					</div>
+
+					{meterColumns.length > 0 && (
+						<div className="grid gap-2 px-4 pb-3.5">
+							{meterColumns.map((column) => {
+								if (column.id === "gpu" && !hasValue("gpu")) return null
+								// @ts-expect-error custom column meta
 								const { Icon, name } = column.columnDef as ColumnDef<SystemRecord, unknown>
 								return (
-									<>
-										<div key={`${column.id}-icon`} className="flex items-center">
-											{column.id === "lastSeen" ? (
-												<EyeIcon className="size-4 text-muted-foreground" />
-											) : (
-												Icon && <Icon className="size-4 text-muted-foreground" />
-											)}
-										</div>
-										<div key={`${column.id}-label`} className="flex items-center text-muted-foreground pr-3">
-											{name()}:
-										</div>
-										<div key={`${column.id}-value`} className="flex items-center min-w-0">
-											{flexRender(cell.column.columnDef.cell, cell.getContext())}
-										</div>
-									</>
+									<div
+										key={column.id}
+										className="grid grid-cols-[minmax(4.5rem,auto)_minmax(0,1fr)] items-center gap-3 text-[0.8125rem]"
+									>
+										<span className="flex items-center gap-1.5 text-muted-foreground">
+											{Icon && <Icon className="size-3.5 shrink-0" />}
+											<span className="truncate">{name()}</span>
+										</span>
+										<div className="min-w-0">{renderCell(column.id)}</div>
+									</div>
 								)
 							})}
 						</div>
-					</CardContent>
+					)}
+
+					{detailColumns.length > 0 && (
+						<div className="mt-auto grid grid-cols-2 gap-x-4 gap-y-2 border-t bg-muted/25 px-4 py-3 text-[0.8125rem] dark:bg-muted/15">
+							{detailColumns.map((column) => {
+								if (!hasValue(column.id)) return null
+								// @ts-expect-error custom column meta
+								const { Icon, name } = column.columnDef as ColumnDef<SystemRecord, unknown>
+								const IconEl = Icon ?? EyeIcon
+								return (
+									<div key={column.id} className="flex min-w-0 items-center gap-2">
+										<Tooltip>
+											<TooltipTrigger asChild>
+												<span className="relative z-10 shrink-0 text-muted-foreground">
+													<IconEl className="size-3.5" aria-hidden="true" />
+												</span>
+											</TooltipTrigger>
+											<TooltipContent>{name()}</TooltipContent>
+										</Tooltip>
+										<span className="sr-only">{name()}:</span>
+										<div className="min-w-0 truncate">{renderCell(column.id)}</div>
+									</div>
+								)
+							})}
+						</div>
+					)}
+
 					<Link
 						href={getPagePath($router, "system", { id: row.original.id })}
-						className="inset-0 absolute w-full h-full"
+						className="inset-0 absolute w-full h-full rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 					>
 						<span className="sr-only">{row.original.name}</span>
 					</Link>

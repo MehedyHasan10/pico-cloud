@@ -9,11 +9,11 @@ import {
 	DatabaseBackupIcon,
 	FingerprintIcon,
 	HardDriveIcon,
+	LayoutDashboardIcon,
 	LogsIcon,
 	MailIcon,
 	NetworkIcon,
 	Server,
-	ServerIcon,
 	SettingsIcon,
 	UsersIcon,
 } from "lucide-react"
@@ -85,15 +85,15 @@ export default memo(function CommandPalette({ open, setOpen }: { open: boolean; 
 					)}
 					<CommandGroup heading={t`Pages / Settings`}>
 						<CommandItem
-							keywords={["home"]}
+							keywords={["home", "dashboard", t`All Systems`]}
 							onSelect={() => {
 								navigate(basePath)
 								setOpen(false)
 							}}
 						>
-							<ServerIcon className="me-2 size-4" />
+							<LayoutDashboardIcon className="me-2 size-4" />
 							<span>
-								<Trans>All Systems</Trans>
+								<Trans>Dashboard</Trans>
 							</span>
 							<CommandShortcut>
 								<Trans>Page</Trans>

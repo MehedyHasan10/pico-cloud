@@ -110,3 +110,34 @@ export const $copyContent = atom("")
 
 /** Direction for localization */
 export const $direction = atom<"ltr" | "rtl">("ltr")
+
+const sidebarCollapsedKey = "besz-sidebar-collapsed"
+
+/** Whether the desktop sidebar is collapsed to an icon rail */
+export const $sidebarCollapsed = atom<boolean>(
+	(() => {
+		try {
+			return JSON.parse(globalThis.localStorage?.getItem(sidebarCollapsedKey) ?? "false") === true
+		} catch {
+			return false
+		}
+	})()
+)
+
+export function setSidebarCollapsed(collapsed: boolean) {
+	$sidebarCollapsed.set(collapsed)
+	try {
+		globalThis.localStorage?.setItem(sidebarCollapsedKey, JSON.stringify(collapsed))
+	} catch {
+		// storage may be unavailable (private mode); the in-memory value still applies
+	}
+}
+
+/** Whether the active alerts panel (opened from the top bar or sidebar) is open */
+export const $alertsPanelOpen = atom(false)
+
+/** Whether the command palette is open */
+export const $commandPaletteOpen = atom(false)
+
+/** Request from elsewhere on the dashboard (e.g. a stat card) to apply a status filter to the systems list */
+export const $statusFilterRequest = atom<{ status: "all" | SystemRecord["status"]; at: number } | null>(null)

@@ -46,6 +46,7 @@ msgid "{alertCount, plural, one {# active alert} other {# active alerts}}"
 msgstr "{alertCount, plural, other {# 件のアクティブなアラート}}"
 
 #: src/components/active-alerts.tsx
+#: src/components/alerts/active-alerts-panel.tsx
 msgid "{alertCount, plural, one {# alert is currently triggered} other {# alerts are currently triggered}}"
 msgstr "{alertCount, plural, other {# 件のアラートが現在発生中です}}"
 
@@ -78,6 +79,7 @@ msgid "{numFailed, plural, one {# failed service} other {# failed services}}"
 msgstr "{numFailed, plural, one {# 失敗したサービス} other {# 失敗したサービス}}"
 
 #: src/components/active-alerts.tsx
+#: src/components/dashboard/stat-cards.tsx
 msgid "{systemCount, plural, one {Across # system} other {Across # systems}}"
 msgstr "{systemCount, plural, other {# 台のシステム全体}}"
 
@@ -98,8 +100,8 @@ msgid "{value, plural, one {# day} other {# days}}"
 msgstr "{value, plural, other {# 日}}"
 
 #: src/lib/utils.ts
-msgid "1 hour"
-msgstr "1時間"
+#~ msgid "1 hour"
+#~ msgstr "1時間"
 
 #. Load average
 #: src/components/routes/system/charts/load-average-chart.tsx
@@ -107,16 +109,16 @@ msgid "1 min"
 msgstr "1分"
 
 #: src/lib/utils.ts
-msgid "1 minute"
-msgstr "1分"
+#~ msgid "1 minute"
+#~ msgstr "1分"
 
 #: src/lib/utils.ts
-msgid "1 week"
-msgstr "1週間"
+#~ msgid "1 week"
+#~ msgstr "1週間"
 
 #: src/lib/utils.ts
-msgid "12 hours"
-msgstr "12時間"
+#~ msgid "12 hours"
+#~ msgstr "12時間"
 
 #. Load average
 #: src/components/routes/system/charts/load-average-chart.tsx
@@ -124,17 +126,21 @@ msgid "15 min"
 msgstr "15分"
 
 #: src/lib/utils.ts
-msgid "24 hours"
-msgstr "24時間"
+#~ msgid "24 hours"
+#~ msgstr "24時間"
 
 #: src/lib/utils.ts
-msgid "30 days"
-msgstr "30日間"
+#~ msgid "30 days"
+#~ msgstr "30日間"
 
 #. Load average
 #: src/components/routes/system/charts/load-average-chart.tsx
 msgid "5 min"
 msgstr "5分"
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Accepted status codes"
+msgstr ""
 
 #. Table column
 #: src/components/routes/settings/quiet-hours.tsx
@@ -153,6 +159,12 @@ msgid "Active"
 msgstr "アクティブ"
 
 #: src/components/active-alerts.tsx
+#: src/components/alerts/active-alerts-panel.tsx
+#: src/components/dashboard/stat-cards.tsx
+#: src/components/layout/sidebar.tsx
+#: src/components/layout/topbar.tsx
+#: src/components/layout/topbar.tsx
+#: src/components/layout/topbar.tsx
 msgid "Active Alerts"
 msgstr "アクティブなアラート"
 
@@ -175,8 +187,7 @@ msgstr "{foo}を追加"
 
 #: src/components/add-system.tsx
 #: src/components/add-system.tsx
-#: src/components/navbar.tsx
-#: src/components/navbar.tsx
+#: src/components/layout/topbar.tsx
 msgid "Add System"
 msgstr "システムを追加"
 
@@ -194,7 +205,8 @@ msgstr "メインレイアウトの幅を調整"
 
 #: src/components/command-palette.tsx
 #: src/components/command-palette.tsx
-#: src/components/navbar.tsx
+#: src/components/layout/sidebar.tsx
+#: src/components/layout/user-menu.tsx
 msgid "Admin"
 msgstr "管理者"
 
@@ -203,14 +215,17 @@ msgid "After"
 msgstr "後"
 
 #: src/components/routes/settings/heartbeat.tsx
-msgid "After setting the environment variables, restart your Beszel hub for changes to take effect."
-msgstr "環境変数を設定した後、変更を有効にするために Beszel ハブを再起動してください。"
+msgid "After setting the environment variables, restart your Pico Cloud hub for changes to take effect."
+msgstr "環境変数を設定した後、変更を有効にするために Pico Cloud ハブを再起動してください。"
 
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Agent"
 msgstr "エージェント"
 
+#: src/components/alerts/active-alerts-panel.tsx
 #: src/components/command-palette.tsx
+#: src/components/layout/sidebar.tsx
+#: src/components/layout/topbar.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/settings/layout.tsx
 msgid "Alert History"
@@ -218,26 +233,64 @@ msgstr "通知履歴"
 
 #: src/components/alerts/alert-button.tsx
 #: src/components/alerts/alerts-sheet.tsx
+#: src/components/layout/sidebar.tsx
 #: src/components/system-actions-button.tsx
 msgid "Alerts"
 msgstr "アラート"
 
+#: src/components/systems-table/systems-table.tsx
+msgid "All"
+msgstr ""
+
 #: src/components/command-palette.tsx
 #: src/components/containers-table/containers-table.tsx
-#: src/components/navbar.tsx
-#: src/components/navbar.tsx
+#: src/components/layout/sidebar.tsx
+#: src/components/layout/topbar.tsx
 #: src/components/routes/containers.tsx
 msgid "All Containers"
 msgstr "すべてのコンテナ"
 
+#: src/components/dashboard/health-map.tsx
+msgid "All online systems are within thresholds."
+msgstr ""
+
 #: src/components/alerts/alerts-sheet.tsx
 #: src/components/command-palette.tsx
-#: src/components/routes/home.tsx
+#: src/components/layout/sidebar.tsx
 #: src/components/routes/settings/quiet-hours.tsx
-#: src/components/systems-table/systems-table.tsx
 #: src/components/systems-table/systems-table.tsx
 msgid "All Systems"
 msgstr "すべてのシステム"
+
+#: src/components/alerts/active-alerts-panel.tsx
+msgid "All systems are within their alert thresholds."
+msgstr ""
+
+#: src/components/dashboard/stat-cards.tsx
+msgid "All systems monitored"
+msgstr ""
+
+#: src/components/dashboard/stat-cards.tsx
+msgid "All systems reachable"
+msgstr ""
+
+#: src/components/systems-table/systems-table-columns.tsx
+msgid "AP · client avg"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "API key"
+msgstr ""
+
+#: src/components/layout/topbar.tsx
+#: src/components/routes/settings/api-keys.tsx
+#: src/components/routes/settings/layout.tsx
+msgid "API Keys"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "API keys let scripts and integrations use the Pico Cloud API as your user. A key has the same access as your account and works until it expires or is revoked."
+msgstr ""
 
 #: src/components/system-actions-button.tsx
 msgid "Are you sure you want to delete {name}?"
@@ -248,17 +301,26 @@ msgstr "{name}を削除してもよろしいですか？"
 msgid "Are you sure?"
 msgstr "よろしいですか？"
 
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#: src/components/network-monitors-table/network-monitors-columns.tsx
+msgid "Auto"
+msgstr ""
+
 #: src/components/copy-to-clipboard.tsx
 msgid "Automatic copy requires a secure context."
 msgstr "自動コピーには安全なコンテキストが必要です。"
 
-#: src/components/routes/system/storage-pools-table.tsx
-msgctxt "Disk space available"
-msgid "Available"
-msgstr "利用可能"
+#: src/components/dashboard/stat-cards.tsx
+msgid "availability"
+msgstr ""
 
 #. Package version available to install
 #: src/components/routes/system/package-updates-table.tsx
+msgid "Available"
+msgstr "利用可能"
+
+#: src/components/routes/system/storage-pools-table.tsx
+msgctxt "Disk space available"
 msgid "Available"
 msgstr "利用可能"
 
@@ -318,14 +380,23 @@ msgid "Avg 1h"
 msgstr "1時間平均"
 
 #: src/components/command-palette.tsx
-#: src/components/navbar.tsx
+#: src/components/layout/sidebar.tsx
+#: src/components/layout/user-menu.tsx
 msgid "Backups"
 msgstr "バックアップ"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Balloon minimum"
+msgstr ""
 
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/lib/alerts.ts
 msgid "Bandwidth"
 msgstr "帯域幅"
+
+#: src/components/dashboard/health-map.tsx
+msgid "Based on status and usage thresholds"
+msgstr ""
 
 #. Battery label in systems table header
 #: src/components/systems-table/systems-table-columns.tsx
@@ -358,12 +429,12 @@ msgid "Below {0}{1} in last {2, plural, one {# minute} other {# minutes}}"
 msgstr "過去{2, plural, one {# 分} other {# 分}}で{0}{1}を下回っています"
 
 #: src/components/login/auth-form.tsx
-msgid "Beszel supports OpenID Connect and many OAuth2 authentication providers."
-msgstr "BeszelはOpenID Connectと多くのOAuth2認証プロバイダーをサポートしています。"
+msgid "Pico Cloud supports OpenID Connect and many OAuth2 authentication providers."
+msgstr "Pico CloudはOpenID Connectと多くのOAuth2認証プロバイダーをサポートしています。"
 
 #: src/components/routes/settings/notifications.tsx
-msgid "Beszel uses <0>Shoutrrr</0> to integrate with popular notification services."
-msgstr "Beszelは<0>Shoutrrr</0>を使用して、人気のある通知サービスと統合します。"
+msgid "Pico Cloud uses <0>Shoutrrr</0> to integrate with popular notification services."
+msgstr "Pico Cloudは<0>Shoutrrr</0>を使用して、人気のある通知サービスと統合します。"
 
 #: src/components/add-system.tsx
 msgid "Binary"
@@ -377,6 +448,10 @@ msgstr "ビット (Kbps, Mbps, Gbps)"
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Boot state"
 msgstr "ブート状態"
+
+#: src/components/layout/topbar.tsx
+msgid "Breadcrumb"
+msgstr ""
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
@@ -410,6 +485,7 @@ msgstr "停止可能"
 
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
+#: src/components/routes/settings/api-keys.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/system-actions-button.tsx
 msgid "Cancel"
@@ -500,12 +576,21 @@ msgstr "通知サービスを確認してください"
 msgid "Checked {0}"
 msgstr "確認日時 {0}"
 
+#: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Checks that an A record exists."
+msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Checks that an AAAA record exists."
+msgstr ""
+
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "Checksum errors"
 msgstr "チェックサムエラー"
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
@@ -538,9 +623,17 @@ msgstr "プールをクリックして、vdev とデータセットの詳細を�
 msgid "Click on a system to view more information."
 msgstr "システムをクリックして詳細を表示します。"
 
+#: src/components/proxmox-table/proxmox-table.tsx
+msgid "Click on a VM or container to view more information."
+msgstr ""
+
 #: src/components/ui/input-copy.tsx
 msgid "Click to copy"
 msgstr "クリックしてコピー"
+
+#: src/components/layout/sidebar.tsx
+msgid "Collapse sidebar"
+msgstr ""
 
 #: src/components/login/forgot-pass-form.tsx
 #: src/components/login/forgot-pass-form.tsx
@@ -554,6 +647,19 @@ msgstr "他のシステムと比較"
 #: src/components/network-monitors-table/network-monitors-table.tsx
 msgid "Compare with other targets"
 msgstr "他のターゲットと比較"
+
+#: src/components/login/login.tsx
+msgid "Configurable alerts with email and webhook notifications"
+msgstr ""
+
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Configuration"
+msgstr ""
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Configuration unavailable"
+msgstr ""
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Configure how you receive alert notifications."
@@ -571,6 +677,10 @@ msgstr "パスワードを確認"
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Conflicts"
 msgstr "競合"
+
+#: src/components/layout/live-indicator.tsx
+msgid "Connecting…"
+msgstr ""
 
 #: src/components/active-alerts.tsx
 msgid "Connection is down"
@@ -653,6 +763,10 @@ msgstr "下記のエージェントのインストールコマンドをコピー
 msgid "Copy the<0>docker-compose.yml</0> content for the agent below, or register agents automatically with a <1>universal token</1>."
 msgstr "下記のエージェントの<0>docker-compose.yml</0>内容をコピーするか、<1>ユニバーサルトークン</1>を使用してエージェントを自動登録してください。"
 
+#: src/components/routes/settings/api-keys.tsx
+msgid "Copy this key now. It won't be shown again."
+msgstr ""
+
 #: src/components/token-value.tsx
 #: src/components/token-value.tsx
 msgid "Copy token"
@@ -668,6 +782,9 @@ msgid "Core"
 msgstr "コア"
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/dashboard/fleet-data.ts
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+#: src/components/routes/system/info-bar.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "CPU"
@@ -704,18 +821,33 @@ msgstr "CPU 時間の内訳"
 msgid "CPU Usage"
 msgstr "CPU使用率"
 
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "CPU utilization of VMs and LXC containers"
+msgstr ""
+
 #: src/components/routes/settings/quiet-hours.tsx
 msgid "Create"
 msgstr "作成"
 
 #: src/components/login/auth-form.tsx
+#: src/components/login/login.tsx
 msgid "Create account"
 msgstr "アカウントを作成"
+
+#: src/components/routes/settings/api-keys.tsx
+#: src/components/routes/settings/api-keys.tsx
+msgid "Create API key"
+msgstr ""
 
 #. Context: date created
 #: src/components/alerts-history-columns.tsx
 msgid "Created"
 msgstr "作成日"
+
+#. System health: usage above the critical threshold
+#: src/components/dashboard/health-map.tsx
+msgid "Critical"
+msgstr ""
 
 #: src/components/routes/settings/general.tsx
 msgid "Critical (%)"
@@ -767,6 +899,20 @@ msgstr "サイクル"
 msgid "Daily"
 msgstr "毎日"
 
+#. Theme option
+#: src/components/layout/theme-menu.tsx
+msgid "Dark"
+msgstr ""
+
+#: src/components/command-palette.tsx
+#: src/components/layout/sidebar.tsx
+#: src/components/layout/topbar.tsx
+#: src/components/layout/topbar.tsx
+#: src/components/routes/home.tsx
+#: src/components/routes/home.tsx
+msgid "Dashboard"
+msgstr ""
+
 #: src/components/routes/system/info-bar.tsx
 msgctxt "Default system layout option"
 msgid "Default"
@@ -805,10 +951,23 @@ msgstr "デバイス"
 msgid "Discharging"
 msgstr "放電中"
 
+#: src/components/dashboard/fleet-data.ts
+#: src/components/dashboard/health-map.tsx
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system.tsx
+#: src/components/routes/system/info-bar.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Disk"
 msgstr "ディスク"
+
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Disk I/O"
+msgstr ""
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Disk throughput of VMs and LXC containers"
+msgstr ""
 
 #: src/components/routes/settings/general.tsx
 msgid "Disk unit"
@@ -837,6 +996,10 @@ msgstr "表示"
 msgid "DNS Server"
 msgstr "DNSサーバー"
 
+#: src/components/login/login.tsx
+msgid "Docker and Podman container statistics"
+msgstr ""
+
 #: src/components/routes/system/charts/cpu-charts.tsx
 msgid "Docker CPU Usage"
 msgstr "Docker CPU使用率"
@@ -858,13 +1021,14 @@ msgstr "ドキュメント"
 #: src/components/alerts-history-columns.tsx
 #: src/components/routes/system/info-bar.tsx
 #: src/components/systems-table/systems-table-columns.tsx
+#: src/components/systems-table/systems-table.tsx
 #: src/lib/alerts.ts
 msgid "Down"
 msgstr "停止"
 
 #: src/components/systems-table/systems-table.tsx
-msgid "Down ({downSystemsLength})"
-msgstr "停止 ({downSystemsLength})"
+#~ msgid "Down ({downSystemsLength})"
+#~ msgstr "停止 ({downSystemsLength})"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Download"
@@ -941,7 +1105,9 @@ msgstr "一時的"
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
+#: src/components/routes/settings/api-keys.tsx
 #: src/components/routes/settings/config-yaml.tsx
 #: src/components/routes/settings/heartbeat.tsx
 #: src/components/routes/settings/heartbeat.tsx
@@ -953,6 +1119,10 @@ msgstr "一時的"
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Error"
 msgstr "エラー"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Every API key you have created will stop working immediately, and you will be signed out of other devices."
+msgstr ""
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "Example:"
@@ -977,10 +1147,22 @@ msgstr "<0>config.yml</0>に定義されていない既存のシステムは削�
 msgid "Exited active"
 msgstr "アクティブ状態で終了"
 
+#: src/components/layout/sidebar.tsx
+msgid "Expand sidebar"
+msgstr ""
+
 #: src/components/alerts-history-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "Expired"
 msgstr "期限切れ"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Expires {expires}"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Expires after"
+msgstr ""
 
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Expires after one hour or on hub restart."
@@ -1021,6 +1203,10 @@ msgstr "認証に失敗しました"
 #: src/components/network-monitors-table/network-monitors-table.tsx
 msgid "Failed to delete monitors."
 msgstr "モニターの削除に失敗しました。"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Failed to load guest details"
+msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1064,6 +1250,7 @@ msgstr "ファン"
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/system/chart-card.tsx
 #: src/components/routes/system/package-updates-table.tsx
@@ -1071,6 +1258,7 @@ msgstr "ファン"
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
+#: src/components/systems-table/systems-table.tsx
 #: src/components/systems-table/systems-table.tsx
 msgid "Filter..."
 msgstr "フィルター..."
@@ -1083,11 +1271,20 @@ msgstr "フィンガープリント"
 msgid "Firmware"
 msgstr "ファームウェア"
 
+#: src/components/dashboard/resource-utilization.tsx
+msgid "Fleet average across online systems"
+msgstr ""
+
+#: src/components/dashboard/health-map.tsx
+msgid "Fleet Health"
+msgstr ""
+
 #: src/components/alerts/alerts-sheet.tsx
 msgid "For <0>{min}</0> {min, plural, one {minute} other {minutes}}"
 msgstr "<0>{min}</0> {min, plural, one {分} other {分}}の間"
 
 #: src/components/login/auth-form.tsx
+#: src/components/login/login.tsx
 msgid "Forgot password?"
 msgstr "パスワードをお忘れですか？"
 
@@ -1115,6 +1312,8 @@ msgid "Fullscreen"
 msgstr "全画面表示"
 
 #. Context: General settings
+#. Context: General settings
+#: src/components/layout/topbar.tsx
 #: src/components/routes/settings/general.tsx
 #: src/components/routes/settings/layout.tsx
 msgid "General"
@@ -1150,6 +1349,11 @@ msgstr "グリッド"
 msgid "Health"
 msgstr "ヘルス"
 
+#: src/components/dashboard/health-map.tsx
+msgid "Healthy"
+msgstr ""
+
+#: src/components/layout/topbar.tsx
 #: src/components/routes/settings/layout.tsx
 msgid "Heartbeat"
 msgstr "ハートビート"
@@ -1171,6 +1375,14 @@ msgstr "タイムスタンプを非表示"
 msgid "Hide token"
 msgstr "トークンを非表示"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "High availability"
+msgstr ""
+
+#: src/components/dashboard/resource-utilization.tsx
+msgid "History is not shown for fleets of this size. Open a system to see its charts."
+msgstr ""
+
 #: src/components/add-system.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgctxt "Button to copy install command"
@@ -1180,6 +1392,10 @@ msgstr "Homebrew コマンド"
 #: src/components/add-system.tsx
 msgid "Host / IP"
 msgstr "ホスト / IP"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Hostname"
+msgstr ""
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "HTTP Method"
@@ -1246,9 +1462,30 @@ msgstr "間隔（秒）"
 msgid "Invalid email address."
 msgstr "無効なメールアドレスです。"
 
+#: src/components/network-monitors-table/network-monitors-columns.tsx
+msgid "IP"
+msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#: src/components/network-monitors-table/network-monitors-columns.tsx
+msgid "IP Version"
+msgstr ""
+
 #: src/components/routes/settings/general.tsx
 msgid "Language"
 msgstr "言語"
+
+#: src/components/dashboard/resource-utilization.tsx
+msgid "Last 12 hours"
+msgstr ""
+
+#: src/components/dashboard/resource-utilization.tsx
+msgid "Last hour"
+msgstr ""
+
+#: src/components/layout/live-indicator.tsx
+msgid "Last update {relative}"
+msgstr ""
 
 #: src/components/systems-table/systems-table.tsx
 msgid "Layout"
@@ -1262,10 +1499,24 @@ msgstr "レイアウト幅"
 msgid "Lifecycle"
 msgstr "ライフサイクル"
 
+#. Theme option
+#: src/components/layout/theme-menu.tsx
+msgid "Light"
+msgstr ""
+
+#: src/components/login/login.tsx
+msgid "Lightweight server monitoring for your whole fleet."
+msgstr ""
+
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
 msgid "limit"
 msgstr "制限"
+
+#. Realtime data connection is active
+#: src/components/layout/live-indicator.tsx
+msgid "Live"
+msgstr ""
 
 #: src/components/routes/system/charts/load-average-chart.tsx
 msgid "Load Average"
@@ -1284,6 +1535,8 @@ msgid "Load Average 5m"
 msgstr "負荷平均 (5分)"
 
 #. Short label for load average
+#. Short label for load average
+#: src/components/routes/system/info-bar.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Load Avg"
 msgstr "平均負荷"
@@ -1292,13 +1545,17 @@ msgstr "平均負荷"
 msgid "Load state"
 msgstr "ロード状態"
 
+#: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Loading..."
 msgstr "読み込み中..."
 
-#: src/components/navbar.tsx
-#: src/components/navbar.tsx
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Lock"
+msgstr ""
+
+#: src/components/layout/user-menu.tsx
 msgid "Log Out"
 msgstr "ログアウト"
 
@@ -1314,7 +1571,8 @@ msgstr "ログイン試行に失敗しました"
 
 #: src/components/command-palette.tsx
 #: src/components/containers-table/containers-table.tsx
-#: src/components/navbar.tsx
+#: src/components/layout/sidebar.tsx
+#: src/components/layout/user-menu.tsx
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Logs"
 msgstr "ログ"
@@ -1332,6 +1590,11 @@ msgstr "パケットロス"
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "Loss 1h"
 msgstr "1時間のパケットロス"
+
+#: src/components/layout/app-shell.tsx
+#: src/components/layout/sidebar.tsx
+msgid "Main navigation"
+msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Main PID"
@@ -1362,6 +1625,11 @@ msgid "Max 1h"
 msgstr "1時間最大"
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/dashboard/fleet-data.ts
+#: src/components/dashboard/health-map.tsx
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+#: src/components/routes/system/info-bar.tsx
 #: src/components/routes/system/info-bar.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1387,6 +1655,10 @@ msgstr "メモリ使用率"
 msgid "Memory usage of containers"
 msgstr "コンテナのメモリ使用量"
 
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Memory usage of VMs and LXC containers"
+msgstr ""
+
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "Min 1h"
@@ -1408,6 +1680,10 @@ msgstr "モデル"
 msgid "Monitor"
 msgstr "モニター"
 
+#: src/components/layout/sidebar.tsx
+msgid "Monitoring"
+msgstr ""
+
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Monitors created"
 msgstr "モニターを作成しました"
@@ -1416,19 +1692,31 @@ msgstr "モニターを作成しました"
 msgid "Mountpoint"
 msgstr "マウントポイント"
 
+#: src/components/login/login.tsx
+msgid "Multi-user access with OAuth / OIDC support"
+msgstr ""
+
 #: src/components/add-system.tsx
 #: src/components/alerts-history-columns.tsx
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Name"
 msgstr "名前"
 
+#: src/components/dashboard/health-map.tsx
+msgid "Needs attention"
+msgstr ""
+
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+#: src/components/routes/system/info-bar.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Net"
 msgstr "帯域"
 
+#: src/components/dashboard/fleet-data.ts
 #: src/components/routes/system.tsx
 msgid "Network"
 msgstr "ネットワーク"
@@ -1443,8 +1731,8 @@ msgid "Network Monitor Loss"
 msgstr "ネットワークモニターのパケットロス"
 
 #: src/components/command-palette.tsx
-#: src/components/navbar.tsx
-#: src/components/navbar.tsx
+#: src/components/layout/sidebar.tsx
+#: src/components/layout/topbar.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
@@ -1463,10 +1751,18 @@ msgstr "コンテナのネットワークトラフィック"
 msgid "Network traffic of public interfaces"
 msgstr "パブリックインターフェースのネットワークトラフィック"
 
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Network traffic of VMs and LXC containers"
+msgstr ""
+
 #. Context: Bytes or bits
 #: src/components/routes/settings/general.tsx
 msgid "Network unit"
 msgstr "ネットワーク単位"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Never"
+msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1474,9 +1770,26 @@ msgstr "ネットワーク単位"
 msgid "No"
 msgstr "いいえ"
 
+#: src/components/alerts/active-alerts-panel.tsx
+#: src/components/dashboard/stat-cards.tsx
+msgid "No active alerts"
+msgstr ""
+
+#: src/components/dashboard/resource-utilization.tsx
+msgid "No data"
+msgstr ""
+
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "No detail data for this pool."
 msgstr "このプールの詳細データはありません。"
+
+#: src/components/dashboard/resource-utilization.tsx
+msgid "No GPU data reported by online systems."
+msgstr ""
+
+#: src/components/proxmox-table/proxmox-table.tsx
+msgid "No guests found."
+msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "No logs found."
@@ -1491,6 +1804,7 @@ msgstr "結果が見つかりませんでした。"
 #: src/components/containers-table/containers-table.tsx
 #: src/components/containers-table/containers-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/smart-table.tsx
@@ -1516,7 +1830,14 @@ msgstr "ターゲットが見つかりません。"
 msgid "None"
 msgstr "なし"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Notes"
+msgstr ""
+
+#: src/components/alerts/active-alerts-panel.tsx
 #: src/components/command-palette.tsx
+#: src/components/layout/sidebar.tsx
+#: src/components/layout/topbar.tsx
 #: src/components/routes/settings/layout.tsx
 #: src/components/routes/settings/notifications.tsx
 msgid "Notifications"
@@ -1529,6 +1850,11 @@ msgstr "通知には、最近のコンテナログの抜粋が含まれる場合
 #: src/components/login/auth-form.tsx
 msgid "OAuth 2 / OIDC support"
 msgstr "OAuth 2 / OIDCサポート"
+
+#: src/components/dashboard/health-map.tsx
+#: src/components/dashboard/stat-cards.tsx
+msgid "Offline"
+msgstr ""
 
 #: src/components/routes/settings/config-yaml.tsx
 msgid "On each restart, systems in the database will be updated to match the systems defined in the file."
@@ -1558,9 +1884,15 @@ msgid "One-time"
 msgstr "1回限り"
 
 #: src/components/login/auth-form.tsx
+#: src/components/login/login.tsx
 msgid "One-time password"
 msgstr "ワンタイムパスワード"
 
+#: src/components/dashboard/stat-cards.tsx
+msgid "Online"
+msgstr ""
+
+#: src/components/layout/topbar.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
@@ -1572,12 +1904,20 @@ msgid "Open menu"
 msgstr "メニューを開く"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Optional. Defaults to any status code below 400."
+msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Optional. Defaults to the agent's system resolver."
 msgstr "任意。デフォルトはエージェントのシステムリゾルバーです。"
 
 #: src/components/login/auth-form.tsx
 msgid "Or continue with"
 msgstr "または、以下の方法でログイン"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "OS type"
+msgstr ""
 
 #. Package version
 #: src/components/routes/system/cpu-sheet.tsx
@@ -1606,6 +1946,7 @@ msgstr "パケット損失（%）"
 #: src/components/command-palette.tsx
 #: src/components/command-palette.tsx
 #: src/components/command-palette.tsx
+#: src/components/command-palette.tsx
 msgid "Page"
 msgstr "ページ"
 
@@ -1614,6 +1955,10 @@ msgstr "ページ"
 #: src/components/ui/data-table-pagination.tsx
 msgid "Page {0} of {1}"
 msgstr "{1}ページ中{0}ページ目"
+
+#: src/main.tsx
+msgid "Page not found"
+msgstr ""
 
 #: src/components/command-palette.tsx
 msgid "Pages / Settings"
@@ -1654,17 +1999,26 @@ msgstr "パッチ"
 msgid "Pause"
 msgstr "一時停止"
 
+#: src/components/dashboard/health-map.tsx
+#: src/components/dashboard/stat-cards.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
+#: src/components/systems-table/systems-table.tsx
 msgid "Paused"
 msgstr "一時停止中"
 
 #: src/components/systems-table/systems-table.tsx
-msgid "Paused ({pausedSystemsLength})"
-msgstr "一時停止 ({pausedSystemsLength})"
+#~ msgid "Paused ({pausedSystemsLength})"
+#~ msgstr "一時停止 ({pausedSystemsLength})"
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "Payload format"
 msgstr "ペイロード形式"
+
+#: src/components/dashboard/health-map.tsx
+#: src/components/dashboard/stat-cards.tsx
+msgid "Pending"
+msgstr ""
 
 #: src/components/routes/system/cpu-sheet.tsx
 #: src/components/routes/system/cpu-sheet.tsx
@@ -1760,6 +2114,10 @@ msgstr "記録された時点での正確な利用"
 msgid "Preferred Language"
 msgstr "優先言語"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Pressure"
+msgstr ""
+
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Process started"
 msgstr "プロセス開始"
@@ -1769,6 +2127,31 @@ msgstr "プロセス開始"
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "Protocol"
 msgstr "プロトコル"
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Proxmox CPU Usage"
+msgstr ""
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Proxmox Disk I/O"
+msgstr ""
+
+#: src/components/command-palette.tsx
+#: src/components/layout/sidebar.tsx
+#: src/components/layout/topbar.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
+#: src/components/routes/proxmox.tsx
+msgid "Proxmox Guests"
+msgstr ""
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Proxmox Memory Usage"
+msgstr ""
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Proxmox Network I/O"
+msgstr ""
 
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Public key"
@@ -1801,6 +2184,11 @@ msgid "Raw usage of storage pool {displayName}"
 msgstr "ストレージプール {displayName} の生使用量"
 
 #. Disk read
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "read"
+msgstr ""
+
+#. Disk read
 #. Disk read
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/storage-pool-charts.tsx
@@ -1815,9 +2203,21 @@ msgstr "読み取り"
 msgid "Read errors"
 msgstr "読み取りエラー"
 
+#: src/components/login/login.tsx
+msgid "Real-time and historical CPU, memory, disk, network and GPU metrics"
+msgstr ""
+
+#: src/components/routes/home.tsx
+msgid "Real-time overview of your infrastructure."
+msgstr ""
+
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Received"
 msgstr "受信"
+
+#: src/components/layout/live-indicator.tsx
+msgid "Receiving real-time updates"
+msgstr ""
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/logs-display.tsx
@@ -1858,6 +2258,11 @@ msgstr "パスワードをリセット"
 msgid "Resolved"
 msgstr "解決済み"
 
+#: src/components/dashboard/resource-utilization.tsx
+#: src/components/dashboard/resource-utilization.tsx
+msgid "Resource Utilization"
+msgstr ""
+
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/routes/system/charts/monitors-charts.tsx
@@ -1888,6 +2293,26 @@ msgstr "トークンを表示"
 msgid "Revision"
 msgstr "リビジョン"
 
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoke"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoke all API keys"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoke all API keys?"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoke API keys"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoking invalidates all of your API keys and signs you out of other devices. Changing your password has the same effect."
+msgstr ""
+
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/systems-table/systems-table-columns.tsx
@@ -1902,6 +2327,10 @@ msgstr "トークンを更新"
 #: src/components/ui/data-table-pagination.tsx
 msgid "Rows per page"
 msgstr "ページあたりの行数"
+
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Running"
+msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Runtime Metrics"
@@ -1948,7 +2377,8 @@ msgstr "メンテナンス期間中などの通知が送信されないサイレ
 msgid "Schedule quiet hours where notifications will not be sent."
 msgstr "通知が送信されないサイレント時間をスケジュールします。"
 
-#: src/components/navbar.tsx
+#: src/components/layout/topbar.tsx
+#: src/components/layout/topbar.tsx
 msgid "Search"
 msgstr "検索"
 
@@ -2016,12 +2446,16 @@ msgid "Send a single heartbeat ping to verify your endpoint is working."
 msgstr "エンドポイントが機能していることを確認するために、単一のハートビート ping を送信します。"
 
 #: src/components/routes/settings/heartbeat.tsx
-msgid "Send periodic outbound pings to an external monitoring service so you can monitor Beszel without exposing it to the internet."
-msgstr "外部監視サービスに定期的にアウトバウンド ping を送信することで、Beszel をインターネットに公開せずに監視できます。"
+msgid "Send periodic outbound pings to an external monitoring service so you can monitor Pico Cloud without exposing it to the internet."
+msgstr "外部監視サービスに定期的にアウトバウンド ping を送信することで、Pico Cloud をインターネットに公開せずに監視できます。"
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "Send test heartbeat"
 msgstr "テストハートビートを送信"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Send the key in the <0>Authorization</0> header of each request:"
+msgstr ""
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Sent"
@@ -2045,13 +2479,14 @@ msgid "Set percentage thresholds for meter colors."
 msgstr "メーターの色を変更するしきい値（パーセンテージ）を設定します。"
 
 #: src/components/routes/settings/heartbeat.tsx
-msgid "Set the following environment variables on your Beszel hub to enable heartbeat monitoring:"
-msgstr "ハートビート監視を有効にするには、Beszel ハブで次の環境変数を設定します。"
+msgid "Set the following environment variables on your Pico Cloud hub to enable heartbeat monitoring:"
+msgstr "ハートビート監視を有効にするには、Pico Cloud ハブで次の環境変数を設定します。"
 
 #: src/components/command-palette.tsx
 #: src/components/command-palette.tsx
-#: src/components/navbar.tsx
-#: src/components/navbar.tsx
+#: src/components/layout/sidebar.tsx
+#: src/components/layout/topbar.tsx
+#: src/components/layout/user-menu.tsx
 #: src/components/routes/settings/layout.tsx
 #: src/components/routes/settings/layout.tsx
 msgid "Settings"
@@ -2061,18 +2496,35 @@ msgstr "設定"
 msgid "Settings saved"
 msgstr "設定が保存されました"
 
+#: src/components/dashboard/stat-cards.tsx
+msgid "Show all systems"
+msgstr ""
+
+#: src/components/dashboard/stat-cards.tsx
+msgid "Show offline systems"
+msgstr ""
+
+#: src/components/dashboard/stat-cards.tsx
+msgid "Show online systems"
+msgstr ""
+
 #: src/components/logs-display.tsx
 #: src/components/logs-display.tsx
 msgid "Show timestamps"
 msgstr "タイムスタンプを表示"
 
 #: src/components/login/auth-form.tsx
+#: src/components/login/login.tsx
 msgid "Sign in"
 msgstr "サインイン"
 
 #: src/components/routes/system/charts/wifi-chart.tsx
 msgid "Signal strength of connected Wi-Fi interfaces"
 msgstr "接続中のWi-Fiインターフェースの信号強度"
+
+#: src/components/layout/app-shell.tsx
+msgid "Skip to content"
+msgstr ""
 
 #: src/components/command-palette.tsx
 msgid "SMTP settings"
@@ -2097,6 +2549,8 @@ msgid "State"
 msgstr "状態"
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systems-table/systems-table.tsx
@@ -2104,9 +2558,21 @@ msgstr "状態"
 msgid "Status"
 msgstr "ステータス"
 
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Stopped"
+msgstr ""
+
 #: src/components/systemd-table/systemd-table-columns.tsx
 msgid "Sub State"
 msgstr "サブ状態"
+
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Suspended"
+msgstr ""
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Swap"
+msgstr ""
 
 #: src/components/routes/system/charts/memory-charts.tsx
 msgid "Swap space used by the system"
@@ -2116,16 +2582,20 @@ msgstr "システムが使用するスワップ領域"
 msgid "Swap Usage"
 msgstr "スワップ使用量"
 
-#: src/components/mode-toggle.tsx
-#: src/components/mode-toggle.tsx
+#: src/components/layout/theme-menu.tsx
+#: src/components/layout/theme-menu.tsx
+#: src/components/layout/user-menu.tsx
 msgid "Switch theme"
 msgstr "テーマを切り替え"
 
+#. Theme option: follow operating system
 #: src/components/alerts-history-columns.tsx
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/layout/theme-menu.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
@@ -2149,7 +2619,9 @@ msgstr "システムの負荷平均の推移"
 msgid "Systemd Services"
 msgstr "Systemdサービス"
 
-#: src/components/navbar.tsx
+#: src/components/layout/sidebar.tsx
+#: src/components/layout/sidebar.tsx
+#: src/components/layout/user-menu.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Systems"
@@ -2168,6 +2640,11 @@ msgctxt "Tabs system layout option"
 msgid "Tabs"
 msgstr "タブ"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Tags"
+msgstr ""
+
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
@@ -2176,14 +2653,21 @@ msgstr "対象"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
-msgid "target[,protocol[,port[,interval[,server]]]]"
+msgid "target[,protocol[,port[,interval[,server[,ipv4|ipv6]]]]]"
 msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#~ msgid "target[,protocol[,port[,interval[,server]]]]"
+#~ msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Tasks"
 msgstr "タスク"
 
 #. Temperature label in systems table
+#. Temperature label in systems table
+#: src/components/routes/system/info-bar.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Temp"
@@ -2262,6 +2746,7 @@ msgid "Token hidden"
 msgstr "トークンは非表示です"
 
 #: src/components/command-palette.tsx
+#: src/components/layout/topbar.tsx
 #: src/components/routes/settings/layout.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Tokens & Fingerprints"
@@ -2279,6 +2764,10 @@ msgstr "トークンとフィンガープリントは、ハブへのWebSocket接
 msgid "Too many login attempts"
 msgstr "ログイン試行回数が多すぎます"
 
+#: src/components/dashboard/resource-utilization.tsx
+msgid "Top systems"
+msgstr ""
+
 #: src/components/ui/chart.tsx
 #: src/components/ui/chart.tsx
 msgid "Total"
@@ -2291,6 +2780,10 @@ msgstr "各インターフェースの総受信データ量"
 #: src/components/routes/system/network-sheet.tsx
 msgid "Total data sent for each interface"
 msgstr "各インターフェースの総送信データ量"
+
+#: src/components/dashboard/stat-cards.tsx
+msgid "Total Systems"
+msgstr ""
 
 #: src/components/routes/system/disk-io-sheet.tsx
 msgctxt "Disk I/O"
@@ -2380,12 +2873,17 @@ msgstr "システムが開始または停止したときトリガーされます
 msgid "Triggers when usage of any disk exceeds a threshold"
 msgstr "ディスクの使用量がしきい値を超えたときにトリガーされます"
 
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "Type"
 msgstr "タイプ"
+
+#: src/components/proxmox-table/proxmox-table.tsx
+msgid "Unable to get Proxmox guests from {names}. Check the agent logs for details."
+msgstr ""
 
 #: src/lib/alerts.ts
 msgid "Unhealthy"
@@ -2407,6 +2905,7 @@ msgid "Universal token"
 msgstr "ユニバーサルトークン"
 
 #. Context: Battery state
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 #: src/lib/i18n.ts
@@ -2421,12 +2920,13 @@ msgstr "無制限"
 #. Context: System is up
 #: src/components/routes/system/info-bar.tsx
 #: src/components/systems-table/systems-table-columns.tsx
+#: src/components/systems-table/systems-table.tsx
 msgid "Up"
 msgstr "正常"
 
 #: src/components/systems-table/systems-table.tsx
-msgid "Up ({upSystemsLength})"
-msgstr "正常 ({upSystemsLength})"
+#~ msgid "Up ({upSystemsLength})"
+#~ msgstr "正常 ({upSystemsLength})"
 
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/systems-table/systems-table-columns.tsx
@@ -2440,6 +2940,7 @@ msgstr "更新"
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
@@ -2459,6 +2960,8 @@ msgstr "更新"
 msgid "Upload"
 msgstr "アップロード"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/info-bar.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Uptime"
@@ -2490,8 +2993,13 @@ msgstr "自己署名証明書に使用します。"
 msgid "Used"
 msgstr "使用中"
 
+#: src/components/layout/user-menu.tsx
+msgid "User Actions"
+msgstr ""
+
 #: src/components/command-palette.tsx
-#: src/components/navbar.tsx
+#: src/components/layout/sidebar.tsx
+#: src/components/layout/user-menu.tsx
 msgid "Users"
 msgstr "ユーザー"
 
@@ -2504,6 +3012,10 @@ msgstr "利用率"
 msgid "Value"
 msgstr "値"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "vCPUs"
+msgstr ""
+
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/routes/system/info-bar.tsx
 #: src/components/systems-table/systems-table.tsx
@@ -2511,6 +3023,7 @@ msgid "View"
 msgstr "表示"
 
 #: src/components/active-alerts.tsx
+#: src/components/dashboard/stat-cards.tsx
 msgid "View alerts"
 msgstr "アラートを表示"
 
@@ -2534,9 +3047,14 @@ msgid "Visible Fields"
 msgstr "表示列"
 
 #: src/components/charts/chart-no-values.tsx
+#: src/components/dashboard/resource-utilization.tsx
 #: src/components/routes/system/chart-card.tsx
 msgid "Waiting for enough records to display"
 msgstr "表示に必要なデータが揃うまで待機中"
+
+#: src/components/layout/live-indicator.tsx
+msgid "Waiting for real-time connection"
+msgstr ""
 
 #: src/components/routes/settings/general.tsx
 msgid "Want to help improve our translations? Check <0>Crowdin</0> for details."
@@ -2545,6 +3063,11 @@ msgstr "翻訳をさらに良くするためにご協力をお願いします。
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Wants"
 msgstr "要求"
+
+#. System health: usage above the warning threshold
+#: src/components/dashboard/health-map.tsx
+msgid "Warning"
+msgstr ""
 
 #: src/components/routes/settings/general.tsx
 msgid "Warning (%)"
@@ -2577,6 +3100,11 @@ msgid "Windows command"
 msgstr "Windows コマンド"
 
 #. Disk write
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "write"
+msgstr ""
+
+#. Disk write
 #. Disk write
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/storage-pool-charts.tsx
@@ -2591,6 +3119,7 @@ msgstr "書き込み"
 msgid "Write errors"
 msgstr "書き込みエラー"
 
+#: src/components/layout/topbar.tsx
 #: src/components/routes/settings/layout.tsx
 msgid "YAML Config"
 msgstr "YAML設定"

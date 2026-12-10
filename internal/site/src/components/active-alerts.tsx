@@ -9,7 +9,7 @@ import { useEffect, useMemo, useState } from "react"
 import { AlertBannerSheet, AlertBannerSheetItem } from "./alert-banner-sheet"
 import { $router } from "./router"
 
-function AlertTriggeredDesc({ alert }: { alert: AlertRecord }) {
+export function AlertTriggeredDesc({ alert }: { alert: AlertRecord }) {
 	const info = alertInfo[alert.name as keyof typeof alertInfo]
 	if (info.triggeredDesc) {
 		return info.triggeredDesc()
@@ -43,7 +43,7 @@ function AlertTriggeredDesc({ alert }: { alert: AlertRecord }) {
 	)
 }
 
-function AlertLabel({ alert, systemName }: { alert: AlertRecord; systemName?: string }) {
+export function AlertLabel({ alert, systemName }: { alert: AlertRecord; systemName?: string }) {
 	const info = alertInfo[alert.name as keyof typeof alertInfo]
 	return (
 		<>

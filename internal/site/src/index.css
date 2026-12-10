@@ -5,66 +5,97 @@
 @custom-variant dark (&:is(.dark *));
 @custom-variant safari (@supports (hanging-punctuation: first) and (-webkit-appearance: none));
 
+/*
+ * Design tokens
+ * Neutrals are a cool slate scale. `--primary` stays neutral (it is used for text in many places),
+ * while `--brand` carries the accent color for focus, active navigation and highlights.
+ */
 :root {
-	--background: hsl(30 8% 98%);
-	--foreground: hsl(30 0% 10%);
-	--card: hsl(30 0% 100%);
-	--card-foreground: hsl(240 6% 12%);
-	--popover: hsl(30 0% 100%);
-	--popover-foreground: hsl(240 10% 6.2%);
-	--primary: hsl(240 5.88% 10%);
-	--primary-foreground: hsl(30 0% 100%);
-	--secondary: hsl(240 4.76% 95.88%);
-	--secondary-foreground: hsl(240 5.88% 10%);
-	--muted: hsl(26 6% 94%);
-	--muted-foreground: hsl(24 2.79% 35.1%);
-	--accent: hsl(20 23.08% 94%);
-	--accent-foreground: hsl(240 5.88% 10%);
-	--destructive: hsl(0 66% 53%);
-	--destructive-foreground: hsl(0 0% 97%);
-	--border: hsl(30 8.11% 85.49%);
-	--input: hsl(30 4.29% 72.55%);
-	--ring: hsl(30 3.97% 49.41%);
-	--radius: 0.8rem;
-	--chart-1: hsl(220 70% 50%);
-	--chart-2: hsl(160 60% 45%);
-	--chart-3: hsl(30 80% 55%);
-	--chart-4: hsl(280 65% 60%);
-	--chart-5: hsl(340 75% 55%);
-	--table-header: hsl(225, 6%, 97%);
+	--background: hsl(220 20% 97.6%);
+	--foreground: hsl(222 24% 11%);
+	--card: hsl(0 0% 100%);
+	--card-foreground: hsl(222 24% 11%);
+	--popover: hsl(0 0% 100%);
+	--popover-foreground: hsl(222 24% 11%);
+	--primary: hsl(222 24% 12%);
+	--primary-foreground: hsl(0 0% 100%);
+	--secondary: hsl(220 16% 95%);
+	--secondary-foreground: hsl(222 24% 12%);
+	--muted: hsl(220 16% 95%);
+	--muted-foreground: hsl(220 9% 42%);
+	--accent: hsl(220 16% 94.5%);
+	--accent-foreground: hsl(222 24% 12%);
+	--destructive: hsl(0 72% 51%);
+	--destructive-foreground: hsl(0 0% 100%);
+	--border: hsl(220 14% 90%);
+	--input: hsl(220 13% 86%);
+	--ring: hsl(236 75% 58%);
+	--brand: hsl(236 75% 58%);
+	--brand-foreground: hsl(0 0% 100%);
+	--sidebar: hsl(0 0% 100%);
+	--sidebar-border: hsl(220 14% 91%);
+	--success: hsl(142 64% 38%);
+	--warning: hsl(38 92% 48%);
+	--radius: 0.625rem;
+	/* categorical chart slots: validated for CVD separation on light surfaces */
+	--chart-1: #2a78d6;
+	--chart-2: #1baf7a;
+	--chart-3: #eb6834;
+	--chart-4: #4a3aa7;
+	--chart-5: #e87ba4;
+	--table-header: hsl(220 18% 97.6%);
 	--chart-saturation: 65%;
 	--chart-lightness: 50%;
+	--shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.03);
+	--shadow-elevated: 0 8px 24px -6px rgb(15 23 42 / 0.12), 0 2px 6px -2px rgb(15 23 42 / 0.06);
 	--container: 1500px;
+	--sidebar-width: 15.5rem;
+	--sidebar-width-collapsed: 4.25rem;
+	--topbar-height: 3.5rem;
 }
 
 .dark {
 	color-scheme: dark;
-	--background: hsl(220 5.5% 9%);
-	--foreground: hsl(220 2% 97%);
-	--card: hsl(220 5.5% 10.5%);
-	--card-foreground: hsl(220 2% 97%);
-	--popover: hsl(220 5.5% 9%);
-	--popover-foreground: hsl(220 2% 97%);
-	--primary: hsl(220 2% 96%);
-	--primary-foreground: hsl(220 4% 10%);
-	--secondary: hsl(220 4% 16%);
-	--secondary-foreground: hsl(220 0% 98%);
-	--muted: hsl(220 6% 16%);
-	--muted-foreground: hsl(220 4% 67%);
-	--accent: hsl(220 5% 15.5%);
-	--accent-foreground: hsl(220 2% 98%);
-	--destructive: hsl(0 62% 46%);
-	--border: hsl(220 3% 17%);
-	--input: hsl(220 4% 22%);
-	--ring: hsl(220 4% 80%);
-	--table-header: hsl(220, 6%, 13%);
-	--radius: 0.8rem;
+	--background: hsl(224 14% 6.2%);
+	--foreground: hsl(220 16% 95%);
+	--card: hsl(224 12% 8.6%);
+	--card-foreground: hsl(220 16% 95%);
+	--popover: hsl(224 12% 9.6%);
+	--popover-foreground: hsl(220 16% 95%);
+	--primary: hsl(220 16% 95%);
+	--primary-foreground: hsl(224 14% 8%);
+	--secondary: hsl(224 10% 14%);
+	--secondary-foreground: hsl(220 16% 96%);
+	--muted: hsl(224 10% 13.5%);
+	--muted-foreground: hsl(220 9% 64%);
+	--accent: hsl(224 10% 14.5%);
+	--accent-foreground: hsl(220 16% 97%);
+	--destructive: hsl(0 66% 50%);
+	--border: hsl(224 9% 16%);
+	--input: hsl(224 9% 21%);
+	--ring: hsl(236 90% 72%);
+	--brand: hsl(236 90% 72%);
+	--brand-foreground: hsl(224 14% 8%);
+	--sidebar: hsl(224 14% 7.4%);
+	--sidebar-border: hsl(224 9% 14%);
+	--success: hsl(142 60% 48%);
+	--warning: hsl(40 92% 56%);
+	--table-header: hsl(224 11% 10.5%);
+	/* categorical chart slots: stepped for the dark surface, validated as a set */
+	--chart-1: #3987e5;
+	--chart-2: #199e70;
+	--chart-3: #d95926;
+	--chart-4: #9085e9;
+	--chart-5: #d55181;
 	--chart-saturation: 60%;
 	--chart-lightness: 55%;
+	--shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+	--shadow-elevated: 0 12px 32px -8px rgb(0 0 0 / 0.6), 0 2px 8px -2px rgb(0 0 0 / 0.4);
 }
 
 @theme inline {
-	--font-sans: TwemojiCountryFlags, Inter, InterVariable, sans-serif;
+	--font-sans: TwemojiCountryFlags, Inter, InterVariable, ui-sans-serif, system-ui, sans-serif;
+	--font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
 	--breakpoint-xs: 26.6rem;
 	--breakpoint-450: 28rem;
@@ -76,17 +107,20 @@
 	--radius-lg: var(--radius);
 	--radius-xl: calc(var(--radius) + 4px);
 
+	--shadow-card: var(--shadow-card);
+	--shadow-elevated: var(--shadow-elevated);
+
 	--color-green-50: hsl(140 60% 95%);
 	--color-green-100: hsl(140 50% 90%);
 	--color-green-200: hsl(140 49% 80%);
 	--color-green-300: hsl(140 48% 70%);
 	--color-green-400: hsl(140 49% 60%);
-	--color-green-500: hsl(140 50% 48%);
-	--color-green-600: hsl(140 52% 38%);
-	--color-green-700: hsl(140 53% 29%);
-	--color-green-800: hsl(140 54% 20%);
-	--color-green-900: hsl(140 54% 12%);
-	--color-green-950: hsl(140 57% 6%);
+	--color-green-500: hsl(142 56% 45%);
+	--color-green-600: hsl(142 58% 36%);
+	--color-green-700: hsl(142 60% 28%);
+	--color-green-800: hsl(142 54% 20%);
+	--color-green-900: hsl(142 54% 12%);
+	--color-green-950: hsl(142 57% 6%);
 
 	--color-gh-dark: #22272e;
 
@@ -109,12 +143,40 @@
 	--color-border: var(--border);
 	--color-input: var(--input);
 	--color-ring: var(--ring);
+	--color-brand: var(--brand);
+	--color-brand-foreground: var(--brand-foreground);
+	--color-sidebar: var(--sidebar);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-success: var(--success);
+	--color-warning: var(--warning);
 	--color-chart-1: var(--chart-1);
 	--color-chart-2: var(--chart-2);
 	--color-chart-3: var(--chart-3);
 	--color-chart-4: var(--chart-4);
 	--color-chart-5: var(--chart-5);
 	--color-table-header: var(--table-header);
+
+	--animate-enter: enter 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+	--animate-live-ping: live-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+
+	@keyframes enter {
+		from {
+			opacity: 0;
+			transform: translateY(4px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+
+	@keyframes live-ping {
+		75%,
+		100% {
+			transform: scale(2.2);
+			opacity: 0;
+		}
+	}
 }
 
 @layer utilities {
@@ -157,6 +219,7 @@
 
 	html {
 		scrollbar-gutter: stable;
+		-webkit-text-size-adjust: 100%;
 	}
 
 	@supports (scrollbar-gutter: stable) {
@@ -167,12 +230,22 @@
 	}
 
 	body {
-		@apply bg-background text-foreground;
+		@apply bg-background text-foreground antialiased;
 		font-variant-ligatures: no-contextual;
+		/* Inter: open digits, straight-sided 'l' and single-storey 'a' read better in dense data */
+		font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+	}
+
+	::selection {
+		background-color: color-mix(in oklab, var(--brand) 22%, transparent);
 	}
 
 	button {
 		cursor: pointer;
+	}
+
+	:focus-visible {
+		outline-offset: 2px;
 	}
 
 	/* cosmetic patch for half pixel gap in table headers when scrolling content shows at top  */
@@ -180,11 +253,26 @@
 		content: "";
 		@apply absolute -top-2 left-0 w-full h-4 bg-table-header z-50;
 	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			/* biome-ignore lint/complexity/noImportantStyles: reduced motion must win over component animations */
+			animation-duration: 0.01ms !important;
+			/* biome-ignore lint/complexity/noImportantStyles: reduced motion must win over component animations */
+			animation-iteration-count: 1 !important;
+			/* biome-ignore lint/complexity/noImportantStyles: reduced motion must win over component animations */
+			transition-duration: 0.01ms !important;
+			/* biome-ignore lint/complexity/noImportantStyles: reduced motion must win over component animations */
+			scroll-behavior: auto !important;
+		}
+	}
 }
 
 @utility container {
 	max-width: var(--container);
-	@apply mx-auto px-4;
+	@apply mx-auto px-4 sm:px-6 lg:px-8;
 }
 
 @utility link {
@@ -205,8 +293,19 @@
 	}
 }
 
+@utility scrollbar-thin {
+	scrollbar-width: thin;
+	scrollbar-color: color-mix(in oklab, var(--muted-foreground) 30%, transparent) transparent;
+}
+
 @utility text-card-title {
-	@apply text-[1.4rem] sm:text-2xl;
+	@apply text-[1.075rem] sm:text-lg;
+}
+
+/* faint dotted grid used behind hero surfaces (login brand panel) */
+@utility bg-grid {
+	background-image: radial-gradient(color-mix(in oklab, currentColor 18%, transparent) 1px, transparent 1px);
+	background-size: 22px 22px;
 }
 
 .recharts-tooltip-wrapper {
